@@ -70,8 +70,6 @@ struct Coordinate {
     float y;
 };
 
-void SceneAssistant::sleepMs(int ms) { ::usleep(ms*1000); }
-
 Line SceneAssistant::createLine(const QPointF& start, const QPointF& end) {
     QList<LinePoint> linePoints {
         {static_cast<float>(start.x()), static_cast<float>(start.y()), 25, 25, 0, 255},
@@ -93,6 +91,41 @@ Line SceneAssistant::createSelectionBox(const QPointF& start, const QPointF& end
     QRectF bounds = { std::min(start.x(), end.x()), std::min(start.y(), end.y()),
         std::abs(end.x() - start.x()), std::abs(end.y() - start.y()) };
     return Line::selectionLineFromPoints(std::move(linePoints), bounds);
+}
+
+Line SceneAssistant::convertToStraightLine(const Line& stroke) {
+	return convertToStraightLine(stroke, 0)
+}
+
+Line SceneAssistant::convertToStraightLine(const Line& stroke, const float gridSize) {
+	    if (stroke.points.isEmpty()) {
+        return stroke;
+    }
+
+    LinePoint start = stroke.points.first();
+    LinePoint end = stroke.points.last();
+
+    // Using a small epsilon check for floating-point zero comparison
+    if (gridSize > 0.0001f) {
+        start.x = std::round(start.x / gridSize) * gridSize;
+        start.y = std::round(start.y / gridSize) * gridSize;
+        end.x = std::round(end.x / gridSize) * gridSize;
+        end.y = std::round(end.y / gridSize) * gridSize;
+    }
+
+    QList<LinePoint> newPoints{start, end};
+
+    float minX = std::min(start.x, end.x);
+    float minY = std::min(start.y, end.y);
+    float maxX = std::max(start.x, end.x);
+    float maxY = std::max(start.y, end.y);
+    QRectF newBounds(minX, minY, maxX - minX, maxY - minY);
+
+    Line straightLine = stroke;
+    straightLine.points = std::move(newPoints);
+    straightLine.bounds = newBounds;
+
+    return straightLine;
 }
 
 bool SceneAssistant::ensureVtable(QObject* activeController)
@@ -191,13 +224,13 @@ bool SceneAssistant::ensureVtable(QObject* activeController)
                              Q_ARG(QVariant, drawArg),
                              Q_ARG(QVariant, controllerArg));
 
-    this->sleepMs(10);
+    QThread::msleep(10); 
 
     QMetaObject::invokeMethod(viewObj, "selectStrokes", 
                              Q_ARG(QVariant, selectArg),
                              Q_ARG(QVariant, controllerArg));
 
-    this->sleepMs(10);
+    QThread::msleep(10); 
 
     QVariant returnedItems;
     bool success = QMetaObject::invokeMethod(viewObj, "cloneAndReturnStrokes", 
