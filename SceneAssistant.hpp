@@ -16,6 +16,8 @@ class SceneAssistant : public QObject
 	Q_INVOKABLE bool ensureVtable(QObject* activeController);
         Q_INVOKABLE Line createLine(const QPointF& start, const QPointF& end);
         Q_INVOKABLE Line createSelectionBox(const QPointF& start, const QPointF& end);
+        Q_INVOKABLE Line convertToStraightLine(const Line& stroke);
+        Q_INVOKABLE Line convertToStraightLine(const Line& stroke, const float gridSize);
 
         Q_INVOKABLE void saveSceneItems(const QList<std::shared_ptr<SceneItem>>& items, const QString& filename);
         Q_INVOKABLE QList<std::shared_ptr<SceneItem>> loadSceneItems(const QString& filename, QObject* activeController);
@@ -31,7 +33,6 @@ class SceneAssistant : public QObject
         Q_INVOKABLE QVariantMap getPenInfoOfFirstItem(const QList<std::shared_ptr<SceneItem>>& items);
     private:
         void saveSceneItemsAsSvg( const QList<std::shared_ptr<SceneItem>>& items, const QString& filename);
-        void sleepMs(int ms);
         template <typename Func>
         QList<std::shared_ptr<SceneItem>> transformSceneItems(
             const QList<std::shared_ptr<SceneItem>>& items,
