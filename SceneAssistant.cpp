@@ -94,7 +94,7 @@ Line SceneAssistant::createSelectionBox(const QPointF& start, const QPointF& end
 }
 
 Line SceneAssistant::convertToStraightLine(const Line& stroke) {
-	return convertToStraightLine(stroke, 0)
+	return convertToStraightLine(stroke, 0);
 }
 
 Line SceneAssistant::convertToStraightLine(const Line& stroke, const float gridSize) {
@@ -128,7 +128,7 @@ Line SceneAssistant::convertToStraightLine(const Line& stroke, const float gridS
     return straightLine;
 }
 
-Line SceneAssistant::setToolOnStroke(const Line& stroke, const uint toolEnum) {
+Line SceneAssistant::setToolOnStroke(Line& stroke, const uint toolEnum) {
 	stroke.tool = toolEnum;
     return stroke;
 }
