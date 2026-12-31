@@ -128,7 +128,7 @@ Line SceneAssistant::convertToStraightLine(const Line& stroke, const float gridS
     return straightLine;
 }
 
-Line SceneAssistant::setToolOnStroke(Line* stroke, const uint toolEnum) {
+Line* SceneAssistant::setToolOnStroke(Line* stroke, const uint toolEnum) {
 	if(stroke) {
 		stroke->tool = toolEnum;
 	}
