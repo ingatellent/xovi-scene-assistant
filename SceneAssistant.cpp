@@ -128,9 +128,10 @@ Line SceneAssistant::convertToStraightLine(const Line& stroke, const float gridS
     return straightLine;
 }
 
-Line SceneAssistant::setToolOnStroke(Line stroke, const uint toolEnum) {
-	stroke.tool = toolEnum;
-    return stroke;
+Line SceneAssistant::setToolOnStroke(const Line& stroke, const uint toolEnum) {
+	Line newStroke = stroke;
+	newStroke.tool = toolEnum;
+    return newStroke;
 }
 
 bool SceneAssistant::ensureVtable(QObject* activeController)
